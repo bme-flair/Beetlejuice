@@ -5,7 +5,7 @@
     "cycle_period_days": 420,
     "phase_window_days": 21,
     "recent_table_days": 10,
-    "generated_at_utc": "2026-11-28T11:49:24Z"
+    "generated_at_utc": "2026-11-29T11:59:07Z"
   },
   "rows": [
     {"date_utc": "2026-11-19", "median_magnitude": 0.7, "observation_count": 3, "cycle_reference_magnitude": 0.6, "cycle_reference_count": 267, "delta_from_reference": 0.1},
@@ -17,6 +17,6 @@
     {"date_utc": "2026-11-25", "median_magnitude": 0.65, "observation_count": 2, "cycle_reference_magnitude": 0.6, "cycle_reference_count": 265, "delta_from_reference": 0.05},
     {"date_utc": "2026-11-26", "median_magnitude": 0.7, "observation_count": 2, "cycle_reference_magnitude": 0.6, "cycle_reference_count": 266, "delta_from_reference": 0.1},
     {"date_utc": "2026-11-27", "median_magnitude": 0.825, "observation_count": 2, "cycle_reference_magnitude": 0.6, "cycle_reference_count": 267, "delta_from_reference": 0.225},
-    {"date_utc": "2026-11-28", "median_magnitude": 0.6, "observation_count": 1, "cycle_reference_magnitude": 0.6, "cycle_reference_count": 268, "delta_from_reference": 0}
+    {"date_utc": "2026-11-28", "median_magnitude": 0.625, "observation_count": 2, "cycle_reference_magnitude": 0.6, "cycle_reference_count": 268, "delta_from_reference": 0.025}
   ]
 }

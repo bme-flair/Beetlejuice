@@ -4,9 +4,9 @@
     "source": "AAVSO",
     "band": "Vis",
     "calculation": "Daily median Vis-band magnitude from parsed AAVSO observations. Lower magnitude means brighter.",
-    "generated_at_utc": "2026-11-29T11:58:57Z",
-    "day_count": 2864,
-    "observation_count": 16717
+    "generated_at_utc": "2026-11-30T13:44:22Z",
+    "day_count": 2865,
+    "observation_count": 16718
   },
   "days": [
     {
@@ -31512,6 +31512,17 @@
       "mean_magnitude": 0.625,
       "min_magnitude": 0.6,
       "max_magnitude": 0.65
+    },
+    {
+      "date_utc": "2026-11-30",
+      "source": "AAVSO",
+      "target": "alf Ori",
+      "band": "Vis",
+      "observation_count": 1,
+      "median_magnitude": 0.7,
+      "mean_magnitude": 0.7,
+      "min_magnitude": 0.7,
+      "max_magnitude": 0.7
     }
   ]
 }

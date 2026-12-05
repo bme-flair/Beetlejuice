@@ -4,9 +4,9 @@
     "source": "AAVSO",
     "band": "Vis",
     "calculation": "Daily median Vis-band magnitude from parsed AAVSO observations. Lower magnitude means brighter.",
-    "generated_at_utc": "2026-12-04T04:19:48Z",
-    "day_count": 2869,
-    "observation_count": 16750
+    "generated_at_utc": "2026-12-05T12:00:10Z",
+    "day_count": 2870,
+    "observation_count": 16753
   },
   "days": [
     {
@@ -31287,11 +31287,11 @@
       "source": "AAVSO",
       "target": "alf Ori",
       "band": "Vis",
-      "observation_count": 4,
-      "median_magnitude": 0.815,
-      "mean_magnitude": 0.8075,
+      "observation_count": 5,
+      "median_magnitude": 0.83,
+      "mean_magnitude": 0.846,
       "min_magnitude": 0.7,
-      "max_magnitude": 0.9
+      "max_magnitude": 1.0
     },
     {
       "date_utc": "2026-11-09",
@@ -31430,11 +31430,11 @@
       "source": "AAVSO",
       "target": "alf Ori",
       "band": "Vis",
-      "observation_count": 4,
+      "observation_count": 5,
       "median_magnitude": 0.7,
-      "mean_magnitude": 0.7,
+      "mean_magnitude": 0.74,
       "min_magnitude": 0.6,
-      "max_magnitude": 0.8
+      "max_magnitude": 0.9
     },
     {
       "date_utc": "2026-11-22",
@@ -31567,6 +31567,17 @@
       "mean_magnitude": 0.7,
       "min_magnitude": 0.7,
       "max_magnitude": 0.7
+    },
+    {
+      "date_utc": "2026-12-05",
+      "source": "AAVSO",
+      "target": "alf Ori",
+      "band": "Vis",
+      "observation_count": 1,
+      "median_magnitude": 0.67,
+      "mean_magnitude": 0.67,
+      "min_magnitude": 0.67,
+      "max_magnitude": 0.67
     }
   ]
 }

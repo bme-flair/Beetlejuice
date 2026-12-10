@@ -44,7 +44,7 @@
 <polyline points='515.08,355.75 515.08,48.50 ' style='stroke-width: 1.36; stroke: #EBEBEB; stroke-linecap: butt;' />
 <polyline points='661.71,355.75 661.71,48.50 ' style='stroke-width: 1.36; stroke: #EBEBEB; stroke-linecap: butt;' />
 <polyline points='75.19,62.47 96.13,62.47 117.08,62.47 138.03,78.43 158.97,84.42 179.92,102.37 200.87,86.41 221.82,102.37 242.76,102.37 263.71,102.37 284.66,102.37 305.60,102.37 326.55,102.37 347.50,102.37 368.45,102.37 389.39,102.37 410.34,102.37 431.29,102.37 452.23,102.37 473.18,102.37 494.13,102.37 515.08,102.37 536.02,102.37 556.97,102.37 577.92,102.37 598.86,102.37 619.81,102.37 640.76,102.37 661.71,102.37 682.65,102.37 ' style='stroke-width: 1.49; stroke: #000000; stroke-opacity: 0.75; stroke-dasharray: 7.97,7.97; stroke-linecap: butt;' />
-<polyline points='75.19,301.88 96.13,341.78 117.08,341.78 138.03,261.98 158.97,261.98 179.92,261.98 200.87,182.17 221.82,250.01 242.76,261.98 263.71,78.43 284.66,142.27 305.60,261.98 326.55,182.17 347.50,182.17 368.45,102.37 389.39,102.37 410.34,142.27 431.29,182.17 452.23,142.27 473.18,142.27 494.13,182.17 515.08,162.22 536.02,142.27 556.97,198.13 577.92,182.17 598.86,102.37 619.81,150.25 640.76,182.17 661.71,102.37 682.65,142.27 ' style='stroke-width: 1.71; stroke-linecap: butt;' />
+<polyline points='75.19,301.88 96.13,341.78 117.08,341.78 138.03,261.98 158.97,261.98 179.92,261.98 200.87,182.17 221.82,250.01 242.76,261.98 263.71,78.43 284.66,142.27 305.60,261.98 326.55,182.17 347.50,182.17 368.45,102.37 389.39,102.37 410.34,142.27 431.29,182.17 452.23,142.27 473.18,142.27 494.13,182.17 515.08,162.22 536.02,142.27 556.97,198.13 577.92,182.17 598.86,102.37 619.81,150.25 640.76,182.17 661.71,102.37 682.65,182.17 ' style='stroke-width: 1.71; stroke-linecap: butt;' />
 <circle cx='75.19' cy='301.88' r='2.06' style='stroke-width: 0.90; stroke: #000000; stroke-opacity: 0.80; fill: #000000; fill-opacity: 0.80;' />
 <circle cx='96.13' cy='341.78' r='2.73' style='stroke-width: 0.90; stroke: #000000; stroke-opacity: 0.80; fill: #000000; fill-opacity: 0.80;' />
 <circle cx='117.08' cy='341.78' r='2.06' style='stroke-width: 0.90; stroke: #000000; stroke-opacity: 0.80; fill: #000000; fill-opacity: 0.80;' />
@@ -74,7 +74,7 @@
 <circle cx='619.81' cy='150.25' r='2.73' style='stroke-width: 0.90; stroke: #000000; stroke-opacity: 0.80; fill: #000000; fill-opacity: 0.80;' />
 <circle cx='640.76' cy='182.17' r='3.24' style='stroke-width: 0.90; stroke: #000000; stroke-opacity: 0.80; fill: #000000; fill-opacity: 0.80;' />
 <circle cx='661.71' cy='102.37' r='3.68' style='stroke-width: 0.90; stroke: #000000; stroke-opacity: 0.80; fill: #000000; fill-opacity: 0.80;' />
-<circle cx='682.65' cy='142.27' r='2.73' style='stroke-width: 0.90; stroke: #000000; stroke-opacity: 0.80; fill: #000000; fill-opacity: 0.80;' />
+<circle cx='682.65' cy='182.17' r='3.24' style='stroke-width: 0.90; stroke: #000000; stroke-opacity: 0.80; fill: #000000; fill-opacity: 0.80;' />
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHwzOTYuMDA=)'>
 <text x='38.54' y='106.22' text-anchor='end' style='font-size: 11.20px;fill: #4D4D4D; font-family: "Liberation Sans";' textLength='15.55px' lengthAdjust='spacingAndGlyphs'>0.6</text>

@@ -1,14 +1,13 @@
 {
   "metadata": {
     "summary_band": "Vis",
-    "latest_data_date": "2026-12-22",
+    "latest_data_date": "2026-12-23",
     "cycle_period_days": 420,
     "phase_window_days": 21,
     "recent_table_days": 10,
-    "generated_at_utc": "2026-12-23T10:05:19Z"
+    "generated_at_utc": "2026-12-24T10:26:42Z"
   },
   "rows": [
-    {"date_utc": "2026-12-13", "median_magnitude": 0.6, "observation_count": 3, "cycle_reference_magnitude": 0.6, "cycle_reference_count": 290, "delta_from_reference": 0},
     {"date_utc": "2026-12-14", "median_magnitude": 0.6, "observation_count": 3, "cycle_reference_magnitude": 0.625, "cycle_reference_count": 292, "delta_from_reference": -0.025},
     {"date_utc": "2026-12-15", "median_magnitude": 0.55, "observation_count": 3, "cycle_reference_magnitude": 0.635, "cycle_reference_count": 295, "delta_from_reference": -0.085},
     {"date_utc": "2026-12-16", "median_magnitude": 0.6, "observation_count": 3, "cycle_reference_magnitude": 0.6125, "cycle_reference_count": 298, "delta_from_reference": -0.0125},
@@ -17,6 +16,7 @@
     {"date_utc": "2026-12-19", "median_magnitude": 0.6, "observation_count": 1, "cycle_reference_magnitude": 0.635, "cycle_reference_count": 304, "delta_from_reference": -0.035},
     {"date_utc": "2026-12-20", "median_magnitude": 0.6, "observation_count": 7, "cycle_reference_magnitude": 0.6425, "cycle_reference_count": 302, "delta_from_reference": -0.0425},
     {"date_utc": "2026-12-21", "median_magnitude": 0.9, "observation_count": 1, "cycle_reference_magnitude": 0.635, "cycle_reference_count": 303, "delta_from_reference": 0.265},
-    {"date_utc": "2026-12-22", "median_magnitude": 0.6, "observation_count": 1, "cycle_reference_magnitude": 0.65, "cycle_reference_count": 303, "delta_from_reference": -0.05}
+    {"date_utc": "2026-12-22", "median_magnitude": 0.6, "observation_count": 1, "cycle_reference_magnitude": 0.65, "cycle_reference_count": 303, "delta_from_reference": -0.05},
+    {"date_utc": "2026-12-23", "median_magnitude": 0.45, "observation_count": 1, "cycle_reference_magnitude": 0.65, "cycle_reference_count": 304, "delta_from_reference": -0.2}
   ]
 }

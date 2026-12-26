@@ -23,7 +23,11 @@ The daily summary currently uses median `Vis` magnitude for each date, because B
 
 ## Updating the data
 
-The GitHub Action in `.github/workflows/update-data.yml` runs once per day and can also be started manually from the Actions tab. It fetches a rolling 10-year window of observations, regenerates the JSON/CSV files, generates the SVG graph with R, and commits any changes.
+The GitHub Action in `.github/workflows/update-data.yml` runs daily, on changes to the fetcher on main, or manually from the Actions tab. It fetches a rolling 10-year window of observations, regenerates the JSON/CSV files and both SVG graphs, and commits any changes.
+
+After a temporary network or gateway failure, the fetcher retries once after 10 seconds. If VSX remains unavailable, the daily update can extend an existing archive with recent Visual and Johnson V observations from [AAVSO photometry search](https://apps.aavso.org/v2/data/search/photometry/). The search rounds Julian dates and omits observation IDs. These rows have `provisional: true` in `observations.json` and are replaced when VSX returns. The fallback starts the day after the last confirmed date and rechecks the latest provisional day on subsequent runs. Late reports for earlier dates are picked up when VSX recovers.
+
+The fallback requires a complete single page of results. An unusable response fails the update before any files are written. Initial imports and explicit Julian date ranges require VSX. Run the offline tests with `python -m unittest discover -s tests`.
 
 To run the data fetch locally:
 
@@ -56,3 +60,4 @@ http://localhost:8000/
 ## Notes
 
 Betelgeuse has seasonal visibility gaps, so the app may not receive a new observation every calendar day. The fetcher keeps historical data and recomputes the daily summary from all stored observations.
+

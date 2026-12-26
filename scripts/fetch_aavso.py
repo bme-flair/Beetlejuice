@@ -8,17 +8,25 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
+import math
+import re
 import statistics
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from http.client import IncompleteRead
 from pathlib import Path
 from typing import Any
 
 AAVSO_DATA_URL = "https://vsx.aavso.org/index.php"
+PHOTOMETRY_URL = "https://apps.aavso.org/v2/data/search/photometry/"
 DEFAULT_TARGET = "alf Ori"
 DEFAULT_REQUESTED_BANDS = "Vis,V"
 DEFAULT_SUMMARY_BAND = "Vis"
@@ -133,8 +141,80 @@ def fetch_text(url: str) -> str:
             "Accept": "text/plain,text/csv,text/html,*/*",
         },
     )
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return response.read().decode("utf-8", errors="replace")
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return response.read().decode("utf-8", errors="replace")
+        except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
+            if isinstance(exc, urllib.error.HTTPError):
+                exc.close()
+                if exc.code not in {408, 500, 502, 503, 504}:
+                    raise
+            if attempt:
+                raise SourceUnavailable(str(exc)) from exc
+            print(f"AAVSO request failed ({exc}). Retrying in 10 seconds.", file=sys.stderr)
+            time.sleep(10)
+
+
+class SourceUnavailable(RuntimeError):
+    """The service failed to return usable data."""
+
+
+class PhotometryTable(HTMLParser):
+    """Read the visible cells of AAVSO's public photometry search."""
+
+    def __init__(self):
+        super().__init__()
+        self.rows: list[list[str]] = []
+        self.cell: list[str] | None = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.rows.append([])
+        elif tag in ("td", "th"):
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None:
+            self.rows[-1].append("".join(self.cell).strip())
+            self.cell = None
+
+
+def fetch_photometry(target: str, start: str, end: str) -> tuple[str, str]:
+    """Convert recent search results to CSV for the same parser used by VSX."""
+    url = PHOTOMETRY_URL + "?" + urllib.parse.urlencode(
+        {"target": target, "start_date": start, "end_date": end}
+    )
+    header = ["#", "Target", "Observer", "Julian Date", "UTC Date", "Magnitude", "Uncertainty", "Band", "Type"]
+    bands = {"Visual": "Vis.", "Johnson V": "V"}
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["starname", "by", "jd", "mag", "uncert", "band", "obstype"])
+    html = fetch_text(url)
+    table = PhotometryTable()
+    table.feed(html)
+    table.close()
+    total = re.search(r'id="row-count">Found (\d+) records?', html)
+    if not total or not table.rows or table.rows[0] != header:
+        raise SourceUnavailable("Missing or unexpected AAVSO photometry table")
+    if len(table.rows) - 1 != int(total[1]):
+        raise SourceUnavailable("Incomplete AAVSO photometry search")
+    for row in table.rows[1:]:
+        _, star, observer, jd, utc, mag, error, band, kind = row
+        if star.casefold() != target.casefold():
+            raise SourceUnavailable("Unexpected target in AAVSO photometry search")
+        if band not in bands:
+            continue
+        # The search rounds JD to four decimal places and has no observation IDs.
+        date = julian_date_to_datetime(float(jd)).date().isoformat()
+        if not start <= date <= end or date != utc[:10] or not observer or not math.isfinite(float(mag)):
+            raise SourceUnavailable("Invalid AAVSO photometry observation")
+        writer.writerow([star, observer, jd, mag, error, bands[band], kind])
+    return url, output.getvalue()
 
 
 def split_candidate_line(line: str, delimiter: str) -> list[str] | None:
@@ -332,8 +412,50 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Range: JD {from_jd:.5f} to {to_jd:.5f}")
 
     existing = load_existing_observations()
-    text = fetch_text(url)
-    new, diagnostics = parse_aavso_delimited(text, delimiter=DEFAULT_DELIMITER, target=args.target, fetched_at=fetched_at, requested_bands=requested_bands)
+    def parse(text: str):
+        return parse_aavso_delimited(
+            text, delimiter=DEFAULT_DELIMITER, target=args.target,
+            fetched_at=fetched_at, requested_bands=requested_bands,
+        )
+
+    try:
+        new, diagnostics = parse(fetch_text(url))
+        if not diagnostics["header_detected"] or diagnostics["looks_like_html"] or not new:
+            raise SourceUnavailable("VSX did not return usable observations")
+    except SourceUnavailable as exc:
+        # Public search can extend a cached history, but cannot replace a backfill.
+        if (args.from_jd is not None or args.to_jd is not None
+                or parse_band_list(requested_bands) != {"VIS", "V"}):
+            raise
+        cached = [obs for obs in existing if obs["target"].casefold() == args.target.casefold()]
+        if not cached:
+            raise
+        latest = max(cached, key=lambda obs: obs["julian_date"])
+        # Avoid mixing rounded and full-precision times on a confirmed day.
+        # Re-read the latest provisional day to catch later reports or corrections.
+        start = latest["date_utc"]
+        if not latest.get("provisional"):
+            start = (datetime.fromisoformat(start) + timedelta(days=1)).date().isoformat()
+        end = julian_date_to_datetime(to_jd).date().isoformat()
+        print(f"::warning::VSX unavailable ({exc}). Checking AAVSO photometry from {start}.")
+        url, text = fetch_photometry(args.target, start, end)
+        new, diagnostics = parse(text)
+        if not new:
+            raise SourceUnavailable("No usable AAVSO photometry fallback data") from exc
+        for obs in new:
+            obs["provisional"] = True
+        diagnostics["provisional"] = True
+        from_jd = datetime_to_julian_date(datetime.fromisoformat(start).replace(tzinfo=timezone.utc))
+
+    # Never carry provisional rows into a replacement import of the same range.
+    bands = parse_band_list(requested_bands)
+    existing = [
+        obs for obs in existing
+        if not (
+            obs.get("provisional") and obs["target"].casefold() == args.target.casefold()
+            and from_jd <= obs["julian_date"] <= to_jd and normalize_band(obs["band"]) in bands
+        )
+    ]
     observations = merge_observations(existing, new)
 
     observations_payload = {
@@ -363,3 +485,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
